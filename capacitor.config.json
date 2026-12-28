@@ -1,0 +1,6 @@
+{
+  "appId": "nl.aronkeller.vinylcollector",
+  "appName": "Vinyl Collector",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
