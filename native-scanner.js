@@ -12,12 +12,6 @@ async function nativeBarcodeScan() {
   const button = byId('startScan');
   if (button) button.disabled = true;
   try {
-    const { isAvailable } = await BarcodeScanner.isAvailable();
-    if (!isAvailable) {
-      setStatus('scanStatus', 'Geen bruikbare camera gevonden op dit apparaat.');
-      return;
-    }
-
     const { available } = await BarcodeScanner.isGoogleBarcodeScannerModuleAvailable();
     if (!available) {
       setStatus('scanStatus', 'De Google-scannermodule wordt eenmalig klaargezet. Probeer daarna opnieuw.');
@@ -87,10 +81,10 @@ async function scanAlbumCover() {
 window.addEventListener('DOMContentLoaded', () => {
   const barcodeButton = byId('startScan');
   const coverButton = byId('scanCover');
-  if (barcodeButton) barcodeButton.addEventListener('click', (event) => {
+  if (barcodeButton) { barcodeButton.onclick = null; barcodeButton.addEventListener('click', (event) => {
     event.preventDefault();
     nativeBarcodeScan();
-  });
+  }); }
   if (coverButton) coverButton.addEventListener('click', (event) => {
     event.preventDefault();
     scanAlbumCover();
